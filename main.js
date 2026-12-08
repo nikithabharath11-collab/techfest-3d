@@ -49,7 +49,7 @@ const M = {
   brass: new THREE.MeshStandardMaterial({ color: 0xa87c45, metalness: 0.9, roughness: 0.42, envMapIntensity: 0.55 }),
   steel: new THREE.MeshStandardMaterial({ color: 0x8890a8, metalness: 0.9, roughness: 0.38, envMapIntensity: 0.6 }),
   dark: new THREE.MeshStandardMaterial({ color: 0x1c1830, metalness: 0.6, roughness: 0.5 }),
-  hull: new THREE.MeshStandardMaterial({ color: 0xd9d4ea, metalness: 0.3, roughness: 0.3, envMapIntensity: 0.5 }),
+  hull: new THREE.MeshStandardMaterial({ color: 0x9d97b8, metalness: 0.55, roughness: 0.35, envMapIntensity: 0.45 }),
   glass: new THREE.MeshPhysicalMaterial({ color: 0x6ff7ff, metalness: 0, roughness: 0.05, transmission: 0.6, transparent: true, opacity: 0.55, emissive: 0x1a6670, emissiveIntensity: 0.6 }),
   glow: (c, k = 2.2) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), toneMapped: false }),
   line: c => new THREE.LineBasicMaterial({ color: new THREE.Color(c).multiplyScalar(1.3), transparent: true, opacity: 0.9, toneMapped: false }),
@@ -121,7 +121,7 @@ function makeCraft() {
     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.2, 12), M.dark); hub.position.set(x, 1.6, z); hover.add(hub);
     const rotor = new THREE.Group(); rotor.position.set(x, 1.72, z);
     for (let k = 0; k < 2; k++) { const blade = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.03, 0.12), M.hull); blade.rotation.y = k * Math.PI / 2; rotor.add(blade); }
-    const halo = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.02, 6, 48), M.glow(0x6ff7ff)); halo.rotation.x = Math.PI / 2; rotor.add(halo);
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.015, 6, 48), M.glow(0x6ff7ff, 1.1)); halo.rotation.x = Math.PI / 2; rotor.add(halo);
     hover.add(rotor); rotors.push(rotor);
   }
   for (const z of [-0.5, 0.5]) { const skid = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.06, 0.08), M.dark); skid.position.set(0, 0.7, z); hover.add(skid); }
