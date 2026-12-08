@@ -43,3 +43,10 @@ Keynote speaker names are marked as **placeholder (to be announced on techfest.o
 
 ## Credits
 Fonts: Syne, JetBrains Mono and Instrument Serif (Google Fonts, OFL). Three.js is MIT-licensed. This is a concept for the CA programme, **not** an official Techfest website.
+
+## Live demo & recording
+
+- Live site: https://nikithabharath11-collab.github.io/techfest-3d/
+- Demo recording: https://drive.google.com/file/d/1hq6gj5zpGE66fAvTS001iWg_ul5YoEyb/view
+
+Built by B Nikitha (VIT Vellore), Techfest IIT Bombay College Ambassador.
