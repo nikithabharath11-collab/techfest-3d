@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Aether Orrery · Techfest 2026 in 3D</title>
+  <meta name="description" content="A 3D, scroll-driven tour of Techfest 2026, the 30th edition at IIT Bombay, built with Three.js." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2307060f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%236ff7ff'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23e3b46a' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="An interactive 3D orrery of Techfest events"></canvas>
+
+  <div class="loader" id="loader" role="status">
+    <div class="loader-ring"></div>
+    <p>Calibrating the orrery…</p>
+  </div>
+
+  <header class="hud-top">
+    <a class="logo" href="#hero"><span class="logo-dot"></span>TECHFEST<b>/XXX</b></a>
+    <p class="hud-meta">16—18.12.2026 · IIT BOMBAY · <span id="fps-hint">SCROLL · HOVER · CLICK</span></p>
+  </header>
+
+  <nav class="rail" aria-label="Chapters">
+    <a href="#hero" data-i="0"><i></i><span>Prologue</span></a>
+    <a href="#robowars" data-i="1"><i></i><span>Robowars</span></a>
+    <a href="#expo" data-i="2"><i></i><span>TechExpo</span></a>
+    <a href="#mun" data-i="3"><i></i><span>MUN</span></a>
+    <a href="#hack" data-i="4"><i></i><span>Hackathons</span></a>
+    <a href="#keynotes" data-i="5"><i></i><span>Keynotes</span></a>
+    <a href="#finale" data-i="6"><i></i><span>Arrive</span></a>
+  </nav>
+
+  <div class="tooltip" id="tooltip" aria-hidden="true"></div>
+
+  <main>
+    <section class="chapter hero" id="hero" data-i="0">
+      <div class="panel panel--center">
+        <p class="eyebrow">Techfest 2026 · 30th edition</p>
+        <h1>The Aether<br/><em>Orrery</em></h1>
+        <p class="lead">Five worlds orbit one glowing core. Each is a corner of the fest, and each one reacts when you touch it. Scroll to travel between them.</p>
+        <p class="hint"><span class="mouse"></span> scroll to begin</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="robowars" data-i="1">
+      <div class="panel panel--left">
+        <p class="eyebrow"><b>I</b> Robowars</p>
+        <h2>Steel, sparks and a <em>₹10 lakh</em> prize pool.</h2>
+        <p>Machines built by students go into the arena, and only one leaves on its own wheels. <strong>Click the bot</strong> to spin up its weapon.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="expo" data-i="2">
+      <div class="panel panel--right">
+        <p class="eyebrow"><b>II</b> TechExpo</p>
+        <h2>Flying cars, parked on <em>campus</em>.</h2>
+        <p>The expo floor brings flying cars from <strong>The ePlane Company</strong> and <strong>Hapida Skynex</strong>, alongside <strong>humanoid robots</strong>. <strong>Click the craft</strong> for a test hover.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="mun" data-i="3">
+      <div class="panel panel--left">
+        <p class="eyebrow"><b>III</b> Model United Nations</p>
+        <h2>The world, <em>debated</em> in one room.</h2>
+        <p>Delegates, committees and resolutions, because some of the hardest problems need to be argued out before anyone can build a fix. <strong>Click the globe</strong> to call the session to order.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="hack" data-i="4">
+      <div class="panel panel--right">
+        <p class="eyebrow"><b>IV</b> Hackathons</p>
+        <h2>Twenty-seven blocks, <em>one</em> idea.</h2>
+        <p>Teams take a real problem, break it into pieces and put it back together as something that works. <strong>Click the cube</strong> to take it apart.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="keynotes" data-i="5">
+      <div class="panel panel--left">
+        <p class="eyebrow"><b>V</b> Keynote lectures</p>
+        <h2>Signals from people <em>further ahead</em>.</h2>
+        <p>Talks from the people building what's next. <span class="placeholder">Placeholder: speaker names to be announced on techfest.org.</span> <strong>Click the dish</strong> to send a signal.</p>
+      </div>
+    </section>
+
+    <section class="chapter finale" id="finale" data-i="6">
+      <div class="panel panel--center">
+        <p class="eyebrow">An Aetherial Renaissance</p>
+        <h2>All five worlds,<br/><em>one campus.</em></h2>
+        <div class="facts">
+          <div><span>Dates</span><b>16–18 Dec 2026</b></div>
+          <div><span>Venue</span><b>IIT Bombay, Powai</b></div>
+          <div><span>2025 footfall</span><b>1.8 lakh+</b></div>
+        </div>
+        <a class="cta" href="https://techfest.org" target="_blank" rel="noopener">Enter at techfest.org →</a>
+        <p class="credit">A 3D concept by <b>B Nikitha</b> (VIT Vellore) for the Techfest IIT Bombay College Ambassador programme. Not an official Techfest site. Every model here is built from Three.js primitives in code.</p>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">This experience needs JavaScript and WebGL.</p></noscript>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
